@@ -11,7 +11,7 @@ interface RegisterWorkoutData{
 
 interface UpdateWorkoutData{
     date: Date,
-    isComplete: boolean
+    isCompleted: boolean
 }
 
 export class WorkoutModel{
@@ -38,7 +38,7 @@ export class WorkoutModel{
             user: { connect: {id: userId}}
         })
     }    
-    async upate(id: string, data: UpdateWorkoutData) {
+    async update(id: string, data: UpdateWorkoutData) {
         return await prisma.workout.update({
             where: {id: id},
             data: data 
