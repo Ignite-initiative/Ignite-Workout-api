@@ -1,13 +1,22 @@
 import { Request, Response } from "express";
 import { WorkoutModel } from "../models/Workout";
+import { Schema, z } from "zod";
 
 const workoutModel = new WorkoutModel
 
 export async function register(req: Request, res: Response){
-     const workoutData = req.body;
-     
+     const schema = z.object({
+          name: z.string(),
+          date: z.date(),
+          isCompleted: z.boolean(),
+          userId: z.string()
+     })
+     const parsed = schema.safeParse(req.body);
+
      try {
-          await workoutModel.register(workoutData)
+          if(!parsed.success) return res.status(400).send('Invalid request!')          
+
+          await workoutModel.register(parsed.data)
 
           res.status(201).send({message: 'Workout Created!'})
      }
@@ -17,11 +26,17 @@ export async function register(req: Request, res: Response){
 }
 
 export async function update(req: Request, res: Response) {
-     const { id } = req.params
-     const data = req.body
+     const { id } = req.params 
+     const data = z.object({
+          name: z.string(),
+          date: z.coerce.date(),
+          isCompleted: z.boolean().default(false),
+          userId: z.string()
+     })
      
      try{
-          await workoutModel.upate(id, data)
+          const workoutData = data.safeParse(req.body);
+          await workoutModel.upate(id, workoutData)
 
           res.status(200).send("Workout Updated")
      }
