@@ -32,7 +32,7 @@ export async function update(req: Request, res: Response) {
           date: z.coerce.date(),
           isCompleted: z.boolean().default(false),
           userId: z.string()
-     })
+     }).partial()
      const parsed = schema.safeParse(req.body)
      
      try{

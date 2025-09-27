@@ -10,8 +10,9 @@ interface RegisterWorkoutData{
 }
 
 interface UpdateWorkoutData{
-    date: Date,
-    isCompleted: boolean
+    name?: string,
+    date?: Date,
+    isCompleted?: boolean
 }
 
 export class WorkoutModel{
