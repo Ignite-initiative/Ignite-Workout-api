@@ -1,8 +1,9 @@
-name: CI-dev
+name: automated-tests
 
 on: [push, pull_request]
 jobs:
-  continuous-integration:
+  automated-tests:
+    name: Jest Dev
     runs-on: ubuntu-latest
     env:
       JWT_SECRET_KEY: my-super-secret-key-1167
